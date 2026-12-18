@@ -1,6 +1,6 @@
 -- tr_chains items for ox_inventory (ESX, Qbox, or QBCore running ox_inventory).
 -- Paste these entries into ox_inventory/data/items.lua, inside the returned table.
--- Images: put a <item name>.png per item in ox_inventory/web/images/.
+-- Images: copy install/images/chain.png to ox_inventory/web/images/ (every chain uses it).
 --
 -- Keep `consume`, `client.export`, `client.status`, `client.usetime` and `server.export` off these
 -- items: with any of them ox_inventory handles the use itself and tr_chains never hears about it.
@@ -12,6 +12,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_2'] = {
@@ -20,6 +21,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_3'] = {
@@ -28,6 +30,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_4'] = {
@@ -36,6 +39,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_5'] = {
@@ -44,6 +48,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_6'] = {
@@ -52,6 +57,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_7'] = {
@@ -60,6 +66,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_8'] = {
@@ -68,6 +75,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_11'] = {
@@ -76,6 +84,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_19'] = {
@@ -84,6 +93,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_28'] = {
@@ -92,6 +102,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_29'] = {
@@ -100,6 +111,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_36'] = {
@@ -108,6 +120,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_40'] = {
@@ -116,6 +129,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_42'] = {
@@ -124,6 +138,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_44'] = {
@@ -132,6 +147,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_46'] = {
@@ -140,6 +156,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_51'] = {
@@ -148,6 +165,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_52'] = {
@@ -156,6 +174,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_54'] = {
@@ -164,6 +183,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_55'] = {
@@ -172,6 +192,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['chain_57'] = {
@@ -180,6 +201,7 @@
 		stack = false,
 		close = true,
 		description = 'Use it to put it on, use it again to take it off.',
+		client = { image = 'chain.png' },
 	},
 
 	['gold_watch'] = {

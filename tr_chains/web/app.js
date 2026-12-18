@@ -11,20 +11,16 @@
 const $ = (id) => document.getElementById(id);
 
 const root = $('grip');
-const rail = document.querySelector('.rail');
 const meter = document.querySelector('.meter');
-const chain = document.querySelector('.chain');
-const medal = $('medal');
+const lead = $('lead');
+const dot = $('dot');
 const zone = $('zone');
 const fill = $('fill');
 const needle = $('needle');
-const timeFill = $('time-fill');
-const glowMine = document.querySelector('.glow.mine');
-const glowTheirs = document.querySelector('.glow.theirs');
+const time = $('time');
+const key = $('key');
 const status = $('status');
 
-const MEDAL_RANGE = 0.46; // share of the rail either side of the middle the medallion travels
-const LINK_SHIFT = 110; // px the links slide when the chain is all the way to one side
 const SMOOTH = 0.08; // s: how quickly the drawn chain catches up with the server's
 const COAST = 0.25; // s: how long the chain carries on at the server's speed without hearing from it
 const STALL = 40; // ms: when no animation frame came for this long, draw from a timer instead
@@ -94,19 +90,28 @@ function draw(now) {
     game.rope += (game.target - game.rope) * (1 - Math.exp(-dt / SMOOTH));
     const rope = game.rope;
 
-    medal.style.transform = `translateX(${(rope * MEDAL_RANGE * game.railWidth).toFixed(1)}px)`;
-    chain.style.transform = `translateX(${(rope * LINK_SHIFT).toFixed(1)}px)`;
-    glowMine.style.opacity = rope > 0 ? rope.toFixed(3) : '0';
-    glowTheirs.style.opacity = rope < 0 ? (-rope).toFixed(3) : '0';
+    lead.style.left = `${(50 + Math.min(0, rope) * 50).toFixed(2)}%`;
+    lead.style.width = `${(Math.abs(rope) * 50).toFixed(2)}%`;
+    dot.style.left = `${(50 + rope * 50).toFixed(2)}%`;
+    const theirs = rope < -0.02 ? 'them' : '';
+    if (shown.theirs !== theirs) {
+        shown.theirs = theirs;
+        lead.className = theirs;
+        dot.className = theirs;
+    }
 
     // Grip meter and time left.
     zone.style.left = `${(from * 100).toFixed(2)}%`;
     zone.style.width = `${((to - from) * 100).toFixed(2)}%`;
-    fill.style.transform = `scaleX(${game.tension.toFixed(4)})`;
-    needle.style.transform = `translateX(${(game.tension * game.meterWidth).toFixed(1)}px)`;
+    fill.style.width = `${(game.tension * 100).toFixed(2)}%`;
+    needle.style.left = `${(game.tension * 100).toFixed(2)}%`;
 
-    const timeLeft = Math.min(1, Math.max(0, (game.endAt - Math.max(now, game.startAt)) / game.duration));
-    timeFill.style.transform = `scaleX(${timeLeft.toFixed(4)})`;
+    const timeLeft = Math.min(1, Math.max(0, (game.endAt - Math.max(game.over ? game.overAt : now, game.startAt)) / game.duration));
+    const seconds = `${((timeLeft * game.duration) / 1000).toFixed(1)}s`;
+    if (shown.seconds !== seconds) {
+        shown.seconds = seconds;
+        time.textContent = seconds;
+    }
 
     // Text and colours only when they change.
     const low = count === 0 && timeLeft <= 0.3;
@@ -146,11 +151,11 @@ const handlers = {
         text = data.text;
         for (const key in shown) delete shown[key];
 
-        $('title').textContent = text.title;
         $('you').textContent = text.you;
         $('them').textContent = text.them;
-        $('hold').textContent = text.hold;
-        $('key').textContent = data.key;
+        $('grip-label').textContent = text.grip;
+        key.textContent = data.key;
+        key.className = '';
         $('result').className = '';
         $('result').textContent = '';
         status.textContent = '';
@@ -178,8 +183,6 @@ const handlers = {
             over: false,
             state: 'ready',
             spot: [0.4, 0.6],
-            railWidth: rail.clientWidth,
-            meterWidth: meter.clientWidth,
         };
 
         if (!wasRunning) start();
@@ -188,6 +191,7 @@ const handlers = {
     hold(data) {
         if (!game) return;
         game.holding = data.on === true;
+        key.className = game.holding ? 'down' : '';
         if (typeof data.tension === 'number') game.tension = data.tension;
     },
 
@@ -203,10 +207,17 @@ const handlers = {
         game.slipUntil = performance.now() + data.ms;
         game.tension = 0;
         game.holding = false; // a slip lets go; the game sends a new press after it
+        key.className = '';
+        meter.classList.remove('shake');
+        void meter.offsetWidth; // restart the animation
+        meter.classList.add('shake');
     },
 
     result(data) {
-        if (game) game.over = true;
+        if (game) {
+            game.over = true;
+            game.overAt = performance.now();
+        }
 
         const el = $('result');
         el.textContent = data.won ? text.won : text.lost;

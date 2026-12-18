@@ -6,7 +6,7 @@ use_experimental_fxv2_oal 'yes'
 name 'tr_chains'
 author 'TR Scripts'
 description 'Chains, watches and bracelets as items, with snatching and a fence for stolen pieces'
-version '1.4.1'
+version '0.1.0'
 
 shared_scripts {
     '@tr_core/init.lua',

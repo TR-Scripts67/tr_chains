@@ -37,6 +37,7 @@ pieces it doesn't have or win a snatch it didn't play.
 
 2. Add your items to the inventory. `install/ox_inventory/items.lua` and
    `install/qb-inventory/items.lua` have entries for the example chains, watches and bracelets.
+   Every chain uses one picture, `install/images/chain.png`: copy it to your inventory's images folder.
 3. Set up your pieces in `config.lua` (below), and the Discord webhook, if you want one, in `server/config.lua`. Text is in `locales/en.json`.
 
 After changing `fxmanifest.lua` (e.g. updating to a version that adds files, like 1.2.0), run `refresh` before
