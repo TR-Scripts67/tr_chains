@@ -1,0 +1,95 @@
+{
+  "slot": {
+    "chain": "chain",
+    "watch": "watch",
+    "bracelet": "bracelet"
+  },
+  "wear": {
+    "put_on": "You put on your {item}.",
+    "took_off": "You took off your {item}.",
+    "lost": "Your {item} came off: you don't have it anymore."
+  },
+  "error": {
+    "not_wearable": "You can't wear that.",
+    "no_item": "You don't have the {item}.",
+    "wrong_model": "The {item} doesn't fit your character.",
+    "busy": "You can't do that right now.",
+    "try_again": "Something went wrong, try again."
+  },
+  "target": {
+    "chain": "Snatch chain",
+    "watch": "Snatch watch",
+    "bracelet": "Snatch bracelet"
+  },
+  "snatch": {
+    "victim_alert": "Someone is grabbing at your {thing}: fight them off!",
+    "robber_won": "You snatched the {item}!",
+    "robber_lost": "They fought you off.",
+    "robber_escaped": "They got away.",
+    "robber_full": "You can't carry the {thing}, so you let go.",
+    "victim_won": "You fought them off and kept your {thing}.",
+    "victim_escaped": "You got away with your {thing}.",
+    "victim_lost": "Your {item} got snatched!",
+    "called_off": "The snatch was called off.",
+    "fail": {
+      "self": "You can't snatch from yourself.",
+      "nothing": "They aren't wearing a {thing}.",
+      "disabled": "That can't be snatched here.",
+      "busy": "You're busy.",
+      "target_busy": "Someone is already grabbing at them.",
+      "too_far": "Get closer.",
+      "safe_zone": "You can't snatch here.",
+      "in_vehicle": "Not in a vehicle.",
+      "blocked_job": "You can't snatch with your job.",
+      "protected_job": "You can't snatch from them.",
+      "cooldown": "Catch your breath before trying again.",
+      "protected": "They're on guard after the last attempt. Try again later.",
+      "no_weapon": "You need a weapon out to snatch.",
+      "hands_up": "They need their hands up first.",
+      "dead": "You can't snatch from someone who's down.",
+      "police": "Not enough police around.",
+      "full": "You can't carry their {thing}.",
+      "try_again": "Something went wrong, try again.",
+      "timeout": "The server didn't respond, try again.",
+      "rate_limited": "Slow down.",
+      "invalid_args": "Something went wrong, try again.",
+      "error": "Something went wrong, try again."
+    }
+  },
+  "game": {
+    "robber": "Snatch the {thing}",
+    "victim": "Hold on to your {thing}",
+    "ready": "Get ready",
+    "hold": "Hold",
+    "go": "PULL!",
+    "you": "You",
+    "owner": "Owner",
+    "thief": "Thief",
+    "grip": "Grip",
+    "won": "You won",
+    "lost": "You lost",
+    "state": {
+      "pull": "Pulling",
+      "loose": "Too loose",
+      "tight": "Too tight",
+      "slip": "Slipped!"
+    }
+  },
+  "dispatch": {
+    "title": "Jewelry snatching",
+    "message": "Someone is trying to snatch a {thing} off a person."
+  },
+  "stolen": {
+    "description": "Stolen",
+    "from": "Stolen from {name}"
+  },
+  "fence": {
+    "target": "Sell stolen jewelry",
+    "blip": "Fence",
+    "sold": "The fence bought {count} stolen piece(s) for {total}.",
+    "nothing": "You don't have anything stolen he wants.",
+    "too_far": "Get closer to the fence.",
+    "blocked_job": "He won't deal with you.",
+    "full": "You can't carry the money."
+  }
+}

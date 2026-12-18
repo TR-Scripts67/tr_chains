@@ -1,0 +1,263 @@
+:root {
+    --card: rgba(12, 13, 17, 0.82);
+    --line: rgba(255, 255, 255, 0.07);
+    --text: #f4f4f6;
+    --muted: rgba(255, 255, 255, 0.5);
+    --gold: #e9bd52;
+    --good: #4ade80;
+    --bad: #f05252;
+    --warn: #fbbf24;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    user-select: none;
+    color: var(--text);
+}
+
+.hidden { display: none !important; }
+
+#grip {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 10vh;
+    animation: fade-in 160ms ease-out;
+}
+
+#grip.closing { animation: fade-out 200ms ease-in forwards; }
+
+.card {
+    position: relative;
+    width: 420px;
+    padding: 14px 18px 12px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+/* Time left: a thin bar along the top edge. */
+.time {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+#time-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--gold);
+    transform-origin: left;
+    will-change: transform;
+}
+
+#grip.low #time-fill { background: var(--bad); }
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+#title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+kbd {
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text);
+}
+
+/* The chain ------------------------------------------------------------------------------------ */
+
+.sides {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.rail {
+    position: relative;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    overflow: hidden;
+}
+
+.glow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    opacity: 0;
+}
+
+.glow.mine { right: 0; background: linear-gradient(90deg, transparent, rgba(233, 189, 82, 0.3)); }
+.glow.theirs { left: 0; background: linear-gradient(270deg, transparent, rgba(240, 82, 82, 0.3)); }
+
+.chain {
+    position: absolute;
+    left: -110px; /* wider than the rail, so sliding it never shows an end */
+    top: 6px;
+    width: calc(100% + 220px);
+    height: 18px;
+    will-change: transform;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+}
+
+.mark {
+    position: absolute;
+    left: 50%;
+    top: 7px;
+    bottom: 7px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+#medal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff6d6, var(--gold) 50%, #7a5212);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35), 0 3px 8px rgba(0, 0, 0, 0.6);
+    will-change: transform;
+}
+
+/* Your grip ------------------------------------------------------------------------------------ */
+
+.meter {
+    position: relative;
+    height: 8px;
+    margin-top: 12px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+#zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 4px;
+    background: rgba(74, 222, 128, 0.35);
+    box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.7);
+}
+
+.danger {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 7%;
+    border-radius: 0 4px 4px 0;
+    background: rgba(240, 82, 82, 0.45);
+}
+
+#fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.14);
+    transform: scaleX(0);
+    transform-origin: left;
+    will-change: transform;
+}
+
+#needle {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    left: 0;
+    width: 3px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: #fff;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+    will-change: transform;
+}
+
+#grip.s-pull #needle { background: var(--good); box-shadow: 0 0 8px var(--good); }
+#grip.s-tight #needle { background: var(--bad); box-shadow: 0 0 8px var(--bad); }
+#grip.s-slip .meter { opacity: 0.35; }
+
+#status {
+    margin-top: 10px;
+    height: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--muted);
+}
+
+#grip.s-pull #status { color: var(--good); }
+#grip.s-loose #status { color: var(--warn); }
+#grip.s-tight #status, #grip.s-slip #status { color: var(--bad); }
+
+/* Countdown and result ------------------------------------------------------------------------- */
+
+#countdown, #result {
+    position: absolute;
+    top: 34%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-weight: 800;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+}
+
+#countdown { font-size: 64px; }
+#countdown.pop { animation: pop 900ms ease-out forwards; }
+
+#result { font-size: 34px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0; }
+#result.won { color: var(--gold); animation: result 2400ms ease-out forwards; }
+#result.lost { color: var(--bad); animation: result 2400ms ease-out forwards; }
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fade-out { to { opacity: 0; transform: translateY(10px); } }
+@keyframes pop { 0% { opacity: 0; transform: scale(1.5); } 20% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(0.92); } }
+@keyframes result { 0% { opacity: 0; transform: scale(0.85); } 12% { opacity: 1; transform: scale(1.04); } 20% { transform: scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }

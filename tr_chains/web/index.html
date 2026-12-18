@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>tr_chains</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Grip: shown during a snatch. Display only, the game keeps the keyboard and mouse. -->
+    <div id="grip" class="hidden">
+        <div id="countdown"></div>
+
+        <div class="card">
+            <div class="time"><div id="time-fill"></div></div>
+
+            <header>
+                <span id="title"></span>
+                <span class="hint"><kbd id="key">SPACE</kbd><span id="hold"></span></span>
+            </header>
+
+            <!-- The chain: the medallion slides to whoever is winning. -->
+            <div class="sides">
+                <span id="them"></span>
+                <span id="you"></span>
+            </div>
+            <div class="rail">
+                <div class="glow mine"></div>
+                <div class="glow theirs"></div>
+                <svg class="chain" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#fff3c4" />
+                            <stop offset="0.45" stop-color="#e6b84a" />
+                            <stop offset="1" stop-color="#8a5f17" />
+                        </linearGradient>
+                        <pattern id="links" width="22" height="18" patternUnits="userSpaceOnUse">
+                            <ellipse cx="7.5" cy="9" rx="6.5" ry="4.2" fill="none" stroke="url(#gold)" stroke-width="2.2" />
+                            <rect x="13.5" y="7.7" width="9" height="2.6" rx="1.3" fill="url(#gold)" />
+                        </pattern>
+                    </defs>
+                    <rect x="0" y="0" width="100%" height="18" fill="url(#links)" />
+                </svg>
+                <div class="mark"></div>
+                <div id="medal"></div>
+            </div>
+
+            <!-- Your grip: keep the needle in the green. -->
+            <div class="meter">
+                <div id="zone"></div>
+                <div class="danger"></div>
+                <div id="fill"></div>
+                <div id="needle"></div>
+            </div>
+
+            <div id="status"></div>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
