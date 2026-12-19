@@ -1,24 +1,6 @@
--- Values every server owner may want to change. Keep logic out of this file.
 Config = {}
 
----------------------------------------------------------------------------------------------------
--- Chains, watches and bracelets
----------------------------------------------------------------------------------------------------
 
--- Every piece, keyed by the item that holds it. Using the item puts it on; using it again takes it
--- off. The item stays in the inventory while it's worn, and the piece comes off by itself as soon
--- as the player no longer has the item (dropped, given away, confiscated, stored...).
--- A player can wear one chain, one watch and one bracelet at the same time.
---
---   chain / watch / bracelet   the number (drawable) in that category of a clothing menu
---   texture                    its colour variation (default 0)
---   male                       { chain = , texture = } for the MP male ped only
---   female                     { chain = , texture = } for the MP female ped only
---
--- Numbers differ between the male and female peds, so give `female` its own when the same piece
--- exists for both. A piece with only `male` (or only `female`) can't be worn by the other.
---
--- The chains are set; the watches and bracelets below are still examples to replace.
 Config.chains = {
     ['chain_1'] = { chain = 1, texture = 0 },
     ['chain_2'] = { chain = 2, texture = 0 },
