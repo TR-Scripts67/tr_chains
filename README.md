@@ -19,8 +19,6 @@ pieces it doesn't have or win a snatch it didn't play.
 ## Requirements
 
 - [tr_core](https://github.com/Thedshadow25/tr_core) 1.2.0 or newer.
-- tr_ui is optional: with it, notifications use it. Grip has its own screen (`web/`) and doesn't need
-  it.
 - OneSync.
 - ESX, QBCore or Qbox, with ox_inventory or qb-inventory, and ox_target or qb-target. tr_core finds
   what the server runs by itself.
@@ -31,7 +29,6 @@ pieces it doesn't have or win a snatch it didn't play.
 
    ```cfg
    ensure tr_core
-   ensure tr_ui
    ensure tr_chains
    ```
 
